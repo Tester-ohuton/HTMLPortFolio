@@ -68,14 +68,14 @@ header {
 }
 
 /* --- ナビゲーション（ハンバーガーメニュー） --- */
-.menu-icon {
+.hamburger {
     display: flex;
     flex-direction: column;
     cursor: pointer;
     z-index: 1001;
 }
 
-.menu-icon span {
+.hamburger span {
     height: 3px;
     width: 25px;
     background-color: #e67e22;
@@ -84,7 +84,7 @@ header {
 }
 
 /* ハンバーガーメニューの挙動 */
-.menu {
+.nav-menu {
     display: none;
     position: absolute;
     top: 60px;
@@ -94,39 +94,39 @@ header {
     box-shadow: 0 5px 10px rgba(0,0,0,0.1);
 }
 
-.menu ul {
+.nav-menu ul {
     flex-direction: column;
     padding: 20px;
 }
 
-.menu li {
+.nav-menu li {
     margin: 10px 0;
 }
 
-#menu-toggle:checked ~ .menu {
+#menu-toggle:checked ~ .nav-menu {
     display: block;
 }
 
 /* ハンバーガーアニメーション用（任意） */
-#menu-toggle:checked ~ .menu-icon span:nth-child(1) {
+#menu-toggle:checked ~ .hamburger span:nth-child(1) {
     transform: translateY(7px) rotate(45deg);
 }
-#menu-toggle:checked ~ .menu-icon span:nth-child(2) {
+#menu-toggle:checked ~ .hamburger span:nth-child(2) {
     opacity: 0;
 }
-#menu-toggle:checked ~ .menu-icon span:nth-child(3) {
+#menu-toggle:checked ~ .hamburger span:nth-child(3) {
     transform: translateY(-7px) rotate(-45deg);
 }
 
-.menu ul {
+.nav-menu ul {
     display: flex;
 }
 
-.menu li {
+.nav-menu li {
     margin-left: 20px;
 }
 
-.menu li a {
+.nav-menu li a {
     font-weight: bold;
     font-size: 0.9rem;
     color: #5d4037;
