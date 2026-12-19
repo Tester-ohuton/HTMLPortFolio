@@ -8,48 +8,6 @@
     <title>自己紹介 お布団</title>
     <link rel="shortcut icon" href="images/IshigakiGamesIcon.png">
     <link rel="stylesheet" href="style.css">
-    <script>
-        // ▼ ここをご自身のGitHub情報に書き換えてください
-        const owner = "Tester-ohuton";
-        const repo = "https://github.com/Tester-ohuton/HTMLPortFolio";
-        
-        async function loadLatestRelease() {
-          const apiUrl = `https://github.com{owner}/${repo}/releases/latest`;
-          const btn = document.getElementById("download-btn");
-          const versionText = document.getElementById("version-text");
-          const countText = document.getElementById("download-count");
-        
-          try {
-            const response = await fetch(apiUrl);
-            if (!response.ok) throw new Error("取得エラー");
-            const data = await response.json();
-        
-            // 1. 最新バージョン番号（タグ名）を表示
-            versionText.textContent = data.tag_name;
-        
-            // 2. 添付ファイル（1つ目）の直接ダウンロードURLとダウンロード数を取得
-            if (data.assets && data.assets.length > 0) {
-              const asset = data.assets[0];
-              btn.href = asset.browser_download_url;
-              btn.textContent = `ダウンロード (${asset.name})`;
-              countText.textContent = asset.download_count.toLocaleString();
-            } else {
-              // 添付ファイルがない場合はリリースページへ誘導
-              btn.href = data.html_url;
-              btn.textContent = "リリースページを開く";
-              countText.textContent = "0";
-            }
-          } catch (error) {
-            // エラー時はリリース一覧ページへのリンクに切り替え
-            btn.href = `https://github.com{owner}/${repo}/releases/latest`;
-            btn.textContent = "GitHubからダウンロード";
-            versionText.textContent = "取得失敗";
-            countText.textContent = "-";
-          }
-        }
-        
-        loadLatestRelease();
-    </script>
 </head>
 
 <body>
@@ -422,13 +380,50 @@
                     });
                 });
 
+                // ▼ ここをご自身のGitHub情報に書き換えてください
+                const owner = "Tester-ohuton";
+                const repo = "https://github.com/Tester-ohuton/HTMLPortFolio";
+                
+                async function loadLatestRelease() {
+                  const apiUrl = `https://github.com{owner}/${repo}/releases/latest`;
+                  const btn = document.getElementById("download-btn");
+                  const versionText = document.getElementById("version-text");
+                  const countText = document.getElementById("download-count");
+                
+                  try {
+                    const response = await fetch(apiUrl);
+                    if (!response.ok) throw new Error("取得エラー");
+                    const data = await response.json();
+                
+                    // 1. 最新バージョン番号（タグ名）を表示
+                    versionText.textContent = data.tag_name;
+                
+                    // 2. 添付ファイル（1つ目）の直接ダウンロードURLとダウンロード数を取得
+                    if (data.assets && data.assets.length > 0) {
+                      const asset = data.assets[0];
+                      btn.href = asset.browser_download_url;
+                      btn.textContent = `ダウンロード (${asset.name})`;
+                      countText.textContent = asset.download_count.toLocaleString();
+                    } else {
+                      // 添付ファイルがない場合はリリースページへ誘導
+                      btn.href = data.html_url;
+                      btn.textContent = "リリースページを開く";
+                      countText.textContent = "0";
+                    }
+                  } catch (error) {
+                    // エラー時はリリース一覧ページへのリンクに切り替え
+                    btn.href = `https://github.com{owner}/${repo}/releases/latest`;
+                    btn.textContent = "GitHubからダウンロード";
+                    versionText.textContent = "取得失敗";
+                    countText.textContent = "-";
+                  }
+                }
+                
+                loadLatestRelease();
             </script>
-
         </div>
-
-        <div class="clear"></div>
-
-    </main>
+    <div class="clear"></div>
+</main>
 
     <footer>
         <p class="footer">Copyright &copy; 2019-2026 お布団</p>
